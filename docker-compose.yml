@@ -1,0 +1,19 @@
+version: "3"
+services:
+  api:
+    image: demo4
+    container_name: my-name
+    ports:
+      - 3000:3000
+    networks:
+      - testNetwork
+    volumes:
+      - data:/opt/app/data
+
+# Создание новой сети testNetwork
+networks:
+  testNetwork:
+    driver: bridge
+
+volumes:
+  data:
